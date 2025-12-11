@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Stades – Paris & Nice</title>
+<style>
+/* --------------------------------------------- */
+/*                  GLOBAL STYLE                 */
+/* --------------------------------------------- */
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+header {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+header h1 {
+    font-size: 26px;
+}
+
+nav a {
+    margin-left: 25px;
+    color: #ccc;
+    text-decoration: none;
+    transition: 0.3s;
+}
+nav a:hover { color: white; }
+
+
+/* --------------------------------------------- */
+/*                     HERO                      */
+/* --------------------------------------------- */
+.hero {
+    height: 50vh;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    text-shadow: 0 0 20px black;
+}
+
+.hero h2 {
+    font-size: 55px;
+    margin-bottom: 5px;
+}
+.hero p {
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+
+/* --------------------------------------------- */
+/*                  SECTIONS                     */
+/* --------------------------------------------- */
+section {
+    padding: 60px 10%;
+}
+
+h2 {
+    border-left: 6px solid #ff0044;
+    padding-left: 15px;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+
+/* --------------------------------------------- */
+/*               GLASS CARDS                     */
+/* --------------------------------------------- */
+.cards {
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 16px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+}
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 20px rgba(255,0,70,0.35);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+
+/* --------------------------------------------- */
+/*                  BUTTONS                      */
+/* --------------------------------------------- */
+button {
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    margin-top: 10px;
+    background: linear-gradient(90deg, #ff0036, #ff006a);
+    box-shadow: 0 0 12px #ff0036;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+button:hover {
+    opacity: 0.85;
+}
+
+
+/* --------------------------------------------- */
+/*               RESERVATION FORM                */
+/* --------------------------------------------- */
+form input {
+    display: block;
+    width: 260px;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: white;
+}
+
+
+/* --------------------------------------------- */
+/*                 QUIZZ                         */
+/* --------------------------------------------- */
+.quiz button {
+    margin: 6px;
+}
+.result {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+
+/* --------------------------------------------- */
+/*                 NAVIGATION PAGES              */
+/* --------------------------------------------- */
+.page {
+    display: none;
+}
+.page.active {
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Stades – Paris & Nice</h1>
+    <nav>
+        <a href="#" onclick="openPage('accueil')">Accueil</a>
+        <a href="#" onclick="openPage('paris')">PSG – Parc des Princes</a>
+        <a href="#" onclick="openPage('nice')">OGC Nice – Allianz Riviera</a>
+    </nav>
+</header>
+
+<!-- ================================================= -->
+<!--                     ACCUEIL                       -->
+<!-- ================================================= -->
+<div id="accueil" class="page active">
+    <div class="hero" style="background-image:url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.hcQg9o8QZfqTI1eAcKweAAHaEK%3Fpid%3DApi&f=1&ipt=9b2c775ad1681a24f56cf0457b621da5fda3b6d61e557905c0b465e85cda7a8a');">
+        <h2>Bienvenue</h2>
+        <p>Découvrez les deux stades : Paris & Nice</p>
+    </div>
+</div>
+
+
+<!-- ================================================= -->
+<!--                     PARIS PSG                     -->
+<!-- ================================================= -->
+<div id="paris" class="page">
+
+    <div class="hero" style="background-image:url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.conexaoparis.com.br%2Fwp-content%2Fuploads%2F2019%2F06%2Festadio-psg-e1559733933401.jpg&f=1&nofb=1&ipt=fbfa079c850e1c1e305bc589aba0ce42bb75769c4a4ad1aad56695ab649aba22');">
+        <h2>Paris Saint-Germain</h2>
+        <p>Parc des Princes • Réservation • Boutique • Actu • Quizz</p>
+    </div>
+
+    <!-- RESA -->
+    <section>
+        <h2>🎟 Réserver au Parc des Princes</h2>
+        <form onsubmit="return reserver('Paris')">
+            <input type="text" placeholder="Nom" required>
+            <input type="number" placeholder="Nombre de places" required>
+            <input type="date" required>
+            <button>Réserver</button>
+        </form>
+    </section>
+
+    <!-- BOUTIQUE -->
+    <section>
+        <h2>🛒 Boutique PSG</h2>
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.footpack.fr%2Fwp-content%2Fuploads%2F2017%2F05%2Fmaillot-psg-2023-2024-nike-domicile-authentic.png&f=1&nofb=1&ipt=163818b02a9bffa2d17e86520541d7735610914d6eef1eca69d856b4fcb4a43b">
+                <h3>Maillot PSG 24/25</h3>
+                <button onclick="acheter()">Acheter</button>
+            </div>
+
+            <div class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.amashop.fr%2F2698-large_default%2Fporte-cles-psg-lionel-messi.jpg&f=1&nofb=1&ipt=1a3a4a747ffa1ff6e20851620679d5ecdea92172ba393b7cedab54877bf7eef3">
+                <h3>Porte-clé PSG</h3>
+                <button onclick="acheter()">Acheter</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACTU -->
+    <section>
+        <h2>📰 Actualités du Parc des Princes</h2>
+        <ul>
+            <li>🔵 Modernisation du stade pour 2025.</li>
+            <li>🔵 Nouveaux salons VIP inaugurés.</li>
+            <li>🔵 Ambiance record cette saison.</li>
+        </ul>
+    </section>
+
+    <!-- QUIZZ -->
+    <section>
+        <h2>❓ Quizz PSG</h2>
+        <div class="quiz">
+            <p>1️⃣ En quelle année a été inauguré le Parc des Princes actuel ?</p>
+            <button onclick="quizzParis(1,'1972')">1972</button>
+            <button onclick="quizzParis(1,'1989')">1989</button>
+
+            <p>2️⃣ Meilleur buteur de l’histoire du PSG :</p>
+            <button onclick="quizzParis(2,'Mbappé')">Mbappé</button>
+            <button onclick="quizzParis(2,'Cavani')">Cavani</button>
+
+            <div id="resParis" class="result"></div>
+        </div>
+    </section>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!--                   NICE OGC NICE                  -->
+<!-- ================================================= -->
+<div id="nice" class="page">
+
+    <div class="hero" style="background-image:url('https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.ogcnice-assets.com%2Fimages%2Fcms%2Fclub%2FP-stade-big.jpg&f=1&nofb=1&ipt=867efd4ebf31d767e3e7d7d0bda4b37e6ce6aec3d598645e0b5ff8c91b09a30f');">
+        <h2>OGC Nice</h2>
+        <p>Allianz Riviera • Réservation • Boutique • Actu • Quizz</p>
+    </div>
+
+    <!-- RESA -->
+    <section>
+        <h2>🎟 Réserver à l’Allianz Riviera</h2>
+        <form onsubmit="return reserver('Nice')">
+            <input type="text" placeholder="Nom" required>
+            <input type="number" placeholder="Nombre de places" required>
+            <input type="date" required>
+            <button>Réserver</button>
+        </form>
+    </section>
+
+    <!-- BOUTIQUE -->
+    <section>
+        <h2>🛒 Boutique OGC Nice</h2>
+        <div class="cards">
+
+            <div class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.footpack.fr%2Fwp-content%2Fuploads%2F2020%2F07%2Fmaillot-domicile-ogc-nice-2020-2021-macron.jpeg&f=1&nofb=1&ipt=4a3dc0db408645e391f94e271e12c2b712b8879148048b436f729f335aa0bcb4">
+                <h3>Maillot OGC Nice 24/25</h3>
+                <button onclick="acheter()">Acheter</button>
+            </div>
+
+            <div class="card">
+                <img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.sportcase.fr%2Fcdn%2Fshop%2Fproducts%2Fporte-clef-foot-ocg-nice-ligue-1-foot-2022.png%3Fv%3D1666891364%26width%3D1200&f=1&nofb=1&ipt=568eee7d04d5322771d4e546f8a06fde68e6de959456dcd2b0cf6db8db3e6842">
+                <h3>Porte-clé OGCN</h3>
+                <button onclick="acheter()">Acheter</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ACTU -->
+    <section>
+        <h2>📰 Actualités Allianz Riviera</h2>
+        <ul>
+            <li>🔴 Nouvelle pelouse hybride posée.</li>
+            <li>🔴 Travaux d’amélioration des accès.</li>
+            <li>🔴 Ambiance record cette saison.</li>
+        </ul>
+    </section>
+
+    <!-- QUIZZ -->
+    <section>
+        <h2>❓ Quizz OGC Nice</h2>
+        <div class="quiz">
+            <p>1️⃣ Année d’inauguration de l’Allianz Riviera :</p>
+            <button onclick="quizzNice(1,'2013')">2013</button>
+            <button onclick="quizzNice(1,'2007')">2007</button>
+
+            <p>2️⃣ Surnom officiel du club :</p>
+            <button onclick="quizzNice(2,'Les Aiglons')">Les Aiglons</button>
+            <button onclick="quizzNice(2,'Les Aigles noirs')">Les Aigles noirs</button>
+
+            <div id="resNice" class="result"></div>
+        </div>
+    </section>
+
+</div>
+
+
+
+
+<!-- ================================================= -->
+<!--                    SCRIPT JS                      -->
+<!-- ================================================= -->
+<script>
+
+/* SWITCH PAGES */
+function openPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+
+/* RESERVATION */
+function reserver(club) {
+    alert("Réservation confirmée pour " + club + " !");
+    return false;
+}
+
+/* BOUTIQUE */
+function acheter() {
+    alert("Article ajouté au panier !");
+}
+
+/* QUIZZ PSG */
+function quizzParis(q, rep) {
+    let ok = (q === 1 && rep === "1972") || (q === 2 && rep === "Mbappé");
+    document.getElementById("resParis").innerHTML = ok ? "✔ Bonne réponse !" : "❌ Mauvaise réponse !";
+}
+
+/* QUIZZ NICE */
+function quizzNice(q, rep) {
+    let ok = (q === 1 && rep === "2013") || (q === 2 && rep === "Les Aiglons");
+    document.getElementById("resNice").innerHTML = ok ? "✔ Bonne réponse !" : "❌ Mauvaise réponse !";
+}
+
+</script>
+
+</body>
+</html>
